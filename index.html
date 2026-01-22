@@ -325,6 +325,8 @@
   <script>
     let user_type = 'guest';
 
+    // este es un comentario con motivo de commit
+
     function doLogin() {
       const u = document.getElementById('u').value;
       const p = document.getElementById('p').value;
@@ -338,14 +340,14 @@
     }
 
     function loadSongs() {
-      fetch('/api/songs')
+      fetch('http://localhost:5000/api/songs')
         .then(r => r.json())
         .then(drawSongs)
         .catch(e => { document.getElementById('songs').innerText = 'Error cargando'; });
     }
 
     function loadBackups() {
-      fetch('/api/songs_backup')
+      fetch('http://localhost:5000/api/songs_backup')
         .then(r => r.json())
         .then(drawBackups)
         .catch(e => { document.getElementById('backups').innerText = 'Error cargando backups'; });
@@ -399,7 +401,7 @@
         console.log('Admin is playing');
       }
       const audio = document.getElementById('player');
-      audio.src = '/play/' + id;
+      audio.src = 'http://localhost:5000/play/' + id;
       // actualizar info sencilla
       document.getElementById('now-title').innerText = 'Reproduciendo #' + id;
       document.getElementById('now-artist').innerText = '';
@@ -412,7 +414,7 @@
 
     function playBackup(id) {
       const audio = document.getElementById('player');
-      audio.src = '/play_backup/' + id;
+      audio.src = 'http://localhost:5000/play_backup/' + id;
       const speed = parseFloat(document.getElementById('speed').value);
       audio.playbackRate = speed;
       document.getElementById('speedVal').innerText = speed.toFixed(1);
@@ -425,7 +427,7 @@
       const form = new FormData();
       form.append('backed_by', user_type);
       form.append('note', 'manual backup from UI');
-      fetch('/api/backup/' + id, { method: 'POST', body: form })
+      fetch('http://localhost:5000/api/backup/' + id, { method: 'POST', body: form })
         .then(r => r.json())
         .then(j => {
           if (j.ok) {
